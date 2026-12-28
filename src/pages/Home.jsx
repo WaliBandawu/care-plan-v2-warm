@@ -1,149 +1,237 @@
-import { Link } from 'react-router-dom'
-import ServiceCard from '../components/ServiceCard'
+import { Link } from "react-router-dom";
+import ServiceCard from "../components/ServiceCard";
+import WaveDivider from "../components/WaveDivider";
+import { services } from "../data/services";
 
-const services = [
-  {
-    icon: '🏠',
-    title: 'Supported Independent Living',
-    description: 'Day-to-day support in shared or individual living arrangements, helping participants build independence at home.',
-    iconBgClass: 'bg-brand-blue/10',
-  },
-  {
-    icon: '🤝',
-    title: 'Community Participation',
-    description: 'Support to get out, connect with others, and take part in social, recreational and community activities.',
-    iconBgClass: 'bg-brand-orange/10',
-  },
-  {
-    icon: '🧑‍🦽',
-    title: 'Personal Care & Daily Tasks',
-    description: 'Respectful, dignified assistance with personal hygiene, dressing, meals and everyday household tasks.',
-    iconBgClass: 'bg-brand-green/10',
-  },
-  {
-    icon: '💉',
-    title: 'Nursing & Clinical Care',
-    description: 'Qualified clinical support including medication management, wound care and complex health needs.',
-    iconBgClass: 'bg-brand-pink/10',
-  },
-]
+const trust = [
+  { icon: "fa-solid fa-seedling", label: "NDIS Registered Provider" },
+  { icon: "fa-solid fa-shield-heart", label: "Quality & Safeguards Certified" },
+  { icon: "fa-solid fa-hand-holding-heart", label: "Qualified Support Workers" },
+  { icon: "fa-solid fa-mug-hot", label: "Flexible 24/7 Scheduling" },
+];
 
-const values = [
-  { title: 'Empathy', icon: '💛', desc: 'We listen first, and tailor support around each person\u2019s goals and preferences.' },
-  { title: 'Care', icon: '🤲', desc: 'Every interaction is delivered with genuine warmth, patience and respect.' },
-  { title: 'Trust', icon: '🌿', desc: 'We build long-term relationships founded on reliability and transparency.' },
-]
+const steps = [
+  { num: "1", title: "Get in touch", desc: "Call, email, or submit a referral form — we respond within one business day." },
+  { num: "2", title: "Initial consultation", desc: "We discuss your goals, NDIS plan and support needs in detail." },
+  { num: "3", title: "Support plan built", desc: "We design a tailored support plan matched to your funding and goals." },
+  { num: "4", title: "Support begins", desc: "Your support team is introduced and services start on an agreed date." },
+];
+
+const testimonials = [
+  { quote: "The team has been flexible and genuinely caring. My son's confidence has grown so much since joining the community program.", name: "Jordan P.", role: "Parent of a participant" },
+  { quote: "Finding SIL accommodation felt overwhelming until we spoke to this team. They made the whole process clear and stress-free.", name: "Mia T.", role: "Support Coordinator" },
+  { quote: "My support worker genuinely listens to what I want. I feel more independent than I have in years.", name: "Sam R.", role: "NDIS Participant" },
+];
 
 export default function Home() {
   return (
     <div>
-      {/* Hero - split layout */}
-      <section className="bg-cream">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-cream pt-10">
+        <div className="blob h-[420px] w-[420px] bg-brand-orange/15 -top-36 -right-28" />
+        <div className="blob h-72 w-72 bg-brand-green/15 bottom-10 -left-24" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center pb-16">
           <div>
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-brand-teal shadow-sm">
-              🌼 Registered NDIS Provider
-            </p>
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-brand-teal shadow-warm">
+              <i className="fa-solid fa-heart text-brand-pink" /> Registered NDIS Provider
+            </span>
             <h1 className="font-serif text-4xl md:text-5xl font-bold leading-tight text-stone-800">
-              Disability Support Built on Empathy, Care &amp; Trust
+              Person-centred support, <span className="text-brand-orange">built around your life</span>
             </h1>
-            <p className="mt-6 text-lg text-stone-600 leading-relaxed">
-              Care Plan Support Services walks alongside NDIS participants, helping them
-              live more independent, connected lives &mdash; one person at a time.
+            <p className="mt-6 text-lg text-stone-600 leading-relaxed max-w-xl">
+              Care Plan Support Services helps NDIS participants live more independently through
+              supported accommodation, in-home care, and community-based programs tailored to
+              individual goals.
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-9 flex flex-wrap gap-4">
               <Link
-                to="/contact"
-                className="rounded-lg bg-brand-orange px-7 py-3.5 text-sm font-bold text-white shadow-md transition hover:brightness-95"
+                to="/participant-referral"
+                className="rounded-full bg-brand-pink px-7 py-3.5 text-sm font-bold text-white shadow-warm transition hover:brightness-110"
               >
                 Make a Referral
               </Link>
               <Link
                 to="/services"
-                className="rounded-lg border-2 border-brand-teal px-7 py-3.5 text-sm font-bold text-brand-teal transition hover:bg-white"
+                className="rounded-full border-2 border-brand-teal/30 px-7 py-3.5 text-sm font-bold text-brand-teal transition hover:bg-white"
               >
-                Explore Our Services
+                Explore Our Services <i className="fa-solid fa-arrow-right ml-1" />
               </Link>
             </div>
-          </div>
-          <div className="relative mx-auto">
-            <div className="h-72 w-72 md:h-96 md:w-96 rounded-full bg-brand-blue/10 flex items-center justify-center text-[8rem]">
-              🧑‍🤝‍🧑
+            <div className="mt-10 flex flex-wrap gap-8">
+              <div><p className="font-serif text-2xl font-bold text-brand-teal">10+</p><p className="text-xs text-stone-500">Years supporting participants</p></div>
+              <div><p className="font-serif text-2xl font-bold text-brand-teal">250+</p><p className="text-xs text-stone-500">Participants currently supported</p></div>
+              <div><p className="font-serif text-2xl font-bold text-brand-teal">24/7</p><p className="text-xs text-stone-500">On-call support available</p></div>
             </div>
-            <div className="absolute top-2 right-4 h-20 w-20 rounded-full bg-brand-orange/20 flex items-center justify-center text-3xl">💛</div>
-            <div className="absolute bottom-6 left-0 h-24 w-24 rounded-full bg-brand-green/20 flex items-center justify-center text-3xl">🌿</div>
+          </div>
+
+          <div className="flex justify-center">
+            <div
+              className="relative flex h-80 w-80 items-center justify-center shadow-warm organic-media"
+              style={{ background: "linear-gradient(135deg, var(--color-brand-blue), var(--color-brand-teal))" }}
+            >
+              <i className="fa-solid fa-people-roof text-white text-8xl" />
+              <div className="absolute -top-4 -right-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-brand-teal shadow-warm">
+                <span className="h-2 w-2 rounded-full bg-brand-green" /> Vacancies open now
+              </div>
+            </div>
           </div>
         </div>
+        <WaveDivider />
       </section>
 
-      {/* Values */}
-      <section className="bg-white border-y-2 border-cream-dark">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-3 gap-10 text-center">
-          {values.map((v) => (
-            <div key={v.title}>
-              <div className="text-4xl mb-3">{v.icon}</div>
-              <h3 className="font-serif text-xl font-bold text-brand-teal mb-1">{v.title}</h3>
-              <p className="text-sm text-stone-600">{v.desc}</p>
+      {/* Trust strip */}
+      <section className="bg-white py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+          {trust.map((t) => (
+            <div key={t.label} className="flex items-center justify-center gap-2 text-center text-sm font-bold text-stone-700">
+              <i className={`${t.icon} text-brand-orange`} /> {t.label}
             </div>
           ))}
         </div>
       </section>
 
-      {/* About teaser */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <p className="text-sm font-bold uppercase tracking-widest text-brand-orange mb-3">About Us</p>
-        <h2 className="font-serif text-3xl md:text-4xl font-bold text-stone-800 mb-5">
-          Person-Centred Support, Every Step of the Way
-        </h2>
-        <p className="text-stone-600 leading-relaxed mb-4 max-w-2xl mx-auto">
-          We're a registered NDIS provider dedicated to supporting people with disability to
-          achieve their goals, build independence and stay connected to their community.
-        </p>
-        <Link to="/about" className="font-bold text-brand-teal hover:underline">
-          Learn more about us &rarr;
-        </Link>
-      </section>
-
-      {/* Services */}
+      {/* Services preview */}
       <section className="bg-cream py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <p className="text-sm font-bold uppercase tracking-widest text-brand-orange mb-3">What We Offer</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-stone-800">Our Support Services</h2>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-xl mx-auto mb-14">
+            <span className="mb-3 inline-block rounded-full bg-brand-orange/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-orange">
+              Our Services
+            </span>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-stone-800">Support designed around your goals</h2>
+            <p className="mt-4 text-stone-600">
+              From accommodation to daily living, we offer a full range of NDIS-funded supports
+              delivered by a qualified, caring team.
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s) => (
-              <ServiceCard key={s.title} {...s} />
+              <ServiceCard key={s.slug} {...s} />
             ))}
           </div>
-          <div className="text-center mt-12">
+        </div>
+      </section>
+
+      {/* Story / about preview */}
+      <section className="relative bg-brand-teal">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div className="flex justify-center order-2 md:order-1">
+            <div className="flex h-60 w-60 items-center justify-center rounded-full bg-white/15 organic-media-alt">
+              <i className="fa-solid fa-hands-holding-heart text-white text-7xl" />
+            </div>
+          </div>
+          <div className="order-1 md:order-2">
+            <span className="mb-3 inline-block rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-teal">
+              About Us
+            </span>
+            <h2 className="font-serif text-3xl font-bold text-white mb-5">Care that puts the person first</h2>
+            <p className="text-teal-50 leading-relaxed mb-6">
+              Care Plan Support Services was founded to make high-quality, flexible disability
+              support accessible to every participant, no matter their goals or circumstances. Our
+              team works alongside participants, families and support coordinators to design
+              supports that actually fit real life.
+            </p>
             <Link
-              to="/services"
-              className="inline-block rounded-lg bg-brand-teal px-7 py-3.5 text-sm font-bold text-white shadow-sm transition hover:brightness-110"
+              to="/about"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white/15"
             >
-              View All Services
+              More About Us <i className="fa-solid fa-arrow-right" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 text-center">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-stone-800 mb-4">
-            Ready to Start Your NDIS Journey With Us?
-          </h2>
-          <p className="text-stone-600 max-w-xl mx-auto mb-8">
-            Get in touch today to discuss how we can support you or your loved one.
+      {/* Current capacity */}
+      <section className="bg-cream py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 rounded-3xl bg-white shadow-warm p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 className="font-serif text-2xl font-bold text-stone-800 mb-3">Current Capacity & Vacancies</h3>
+            <p className="text-stone-600 mb-6">
+              We update our Supported Independent Living and respite vacancies regularly so
+              support coordinators and families can find a place quickly.
+            </p>
+            <Link
+              to="/current-capacity"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-teal px-6 py-3 text-sm font-bold text-white shadow-warm hover:brightness-110"
+            >
+              Check Availability <i className="fa-solid fa-arrow-right" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-3 gap-4">
+            <div className="rounded-2xl bg-cream text-center py-5"><p className="font-serif text-2xl font-bold text-brand-blue">3</p><p className="text-xs text-stone-500">SIL vacancies</p></div>
+            <div className="rounded-2xl bg-cream text-center py-5"><p className="font-serif text-2xl font-bold text-brand-green">2</p><p className="text-xs text-stone-500">STA / Respite beds</p></div>
+            <div className="rounded-2xl bg-cream text-center py-5"><p className="font-serif text-2xl font-bold text-brand-orange">5</p><p className="text-xs text-stone-500">MTA placements</p></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="bg-white py-20 border-y-2 border-cream-dark">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="mb-3 inline-block rounded-full bg-brand-green/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-green">
+              How It Works
+            </span>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-stone-800">Getting started is simple</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {steps.map((s) => (
+              <div key={s.num} className="text-center">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-orange font-serif text-xl font-bold text-white shadow-warm">
+                  {s.num}
+                </div>
+                <h3 className="font-bold text-stone-800 mb-2">{s.title}</h3>
+                <p className="text-sm text-stone-600">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-cream py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-xl mx-auto mb-14">
+            <span className="mb-3 inline-block rounded-full bg-brand-pink/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-pink">
+              Testimonials
+            </span>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-stone-800">What participants & families say</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <div key={t.name} className="rounded-3xl bg-white p-7 shadow-warm">
+                <i className="fa-solid fa-quote-left text-2xl text-brand-orange/30 mb-3 block" />
+                <p className="text-sm text-stone-600 mb-5">{t.quote}</p>
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-teal font-serif font-bold text-white text-sm">
+                    {t.name[0]}
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-stone-800">{t.name}</p>
+                    <p className="text-xs text-stone-500">{t.role}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Referral CTA */}
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center rounded-3xl bg-brand-orange/10 p-12">
+          <h2 className="font-serif text-3xl font-bold text-stone-800 mb-4">Ready to make a referral?</h2>
+          <p className="text-stone-600 mb-8 max-w-xl mx-auto">
+            Participants, families and support coordinators can submit a referral in minutes. Our
+            intake team will respond within one business day.
           </p>
           <Link
-            to="/contact"
-            className="inline-block rounded-lg bg-brand-orange px-8 py-4 text-sm font-bold text-white shadow-md transition hover:brightness-95"
+            to="/participant-referral"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-pink px-8 py-4 text-sm font-bold text-white shadow-warm hover:brightness-110"
           >
-            Contact Us Today
+            Start a Referral <i className="fa-solid fa-arrow-right" />
           </Link>
         </div>
       </section>
     </div>
-  )
+  );
 }

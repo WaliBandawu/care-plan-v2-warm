@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Segoe UI", system-ui, Roboto, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito", "Segoe UI", system-ui, Roboto, sans-serif;
+  --font-serif: "Quicksand", "Segoe UI", sans-serif;
   --color-brand-blue: #1e7ad6;
   --color-brand-orange: #f5921e;
   --color-brand-green: #4fb848;
@@ -15,8 +15,54 @@
 body {
   margin: 0;
   color: #44403c;
+  font-family: var(--font-sans);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+}
+
+/* ---------- Organic decorative shapes (willow-tree theme) ---------- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.organic-media {
+  border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+}
+
+.organic-media-alt {
+  border-radius: 55% 45% 40% 60% / 50% 55% 45% 50%;
+}
+
+.shadow-warm {
+  box-shadow: 0 16px 40px rgba(74, 59, 50, 0.12);
+}
+
+.wave-divider {
+  line-height: 0;
+}
+.wave-divider svg {
+  width: 100%;
+  height: 60px;
+  display: block;
+}
+
+/* ---------- Dropdown nav: no gap between trigger and panel, so hover never breaks ---------- */
+.nav-dropdown-wrap {
+  position: relative;
+}
+.nav-dropdown-panel {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  padding-top: 14px; /* bridges the gap instead of margin, keeping the hoverable area continuous */
 }
