@@ -1,12 +1,39 @@
 import { useState } from "react";
 import PageHero from "../components/PageHero";
 
+const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setError("");
+
+    const formData = new FormData(e.target);
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    formData.append("subject", "New enquiry from Care Plan Support Services website");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        setError("Something went wrong sending your enquiry. Please try again or call us directly.");
+      }
+    } catch {
+      setError("Something went wrong sending your enquiry. Please try again or call us directly.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -60,22 +87,22 @@ export default function Contact() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-semibold text-stone-700 mb-1.5" htmlFor="name">Full Name</label>
-                    <input id="name" type="text" required className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none" placeholder="Jane Smith" />
+                    <input id="name" name="name" type="text" required className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none" placeholder="Jane Smith" />
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-stone-700 mb-1.5" htmlFor="phone">Phone Number</label>
-                    <input id="phone" type="tel" required className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none" placeholder="04XX XXX XXX" />
+                    <input id="phone" name="phone" type="tel" required className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none" placeholder="04XX XXX XXX" />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-sm font-semibold text-stone-700 mb-1.5" htmlFor="email">Email Address</label>
-                  <input id="email" type="email" required className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none" placeholder="jane@example.com" />
+                  <input id="email" name="email" type="email" required className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none" placeholder="jane@example.com" />
                 </div>
 
                 <div>
                   <label className="block text-sm font-semibold text-stone-700 mb-1.5" htmlFor="role">I am a...</label>
-                  <select id="role" className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none">
+                  <select id="role" name="role" className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none">
                     <option>NDIS Participant</option>
                     <option>Family Member / Carer</option>
                     <option>Support Coordinator</option>
@@ -85,11 +112,15 @@ export default function Contact() {
 
                 <div>
                   <label className="block text-sm font-semibold text-stone-700 mb-1.5" htmlFor="message">Message</label>
-                  <textarea id="message" rows={5} required className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none" placeholder="Tell us a little about the support you're looking for..." />
+                  <textarea id="message" name="message" rows={5} required className="w-full rounded-xl border-2 border-cream-dark bg-cream px-4 py-2.5 text-sm focus:border-brand-teal focus:outline-none" placeholder="Tell us a little about the support you're looking for..." />
                 </div>
 
-                <button type="submit" className="w-full rounded-full bg-brand-pink px-6 py-3.5 text-sm font-bold text-white shadow-warm transition hover:brightness-110">
-                  Submit Enquiry
+                {error && (
+                  <p className="text-sm font-semibold text-red-600">{error}</p>
+                )}
+
+                <button type="submit" disabled={submitting} className="w-full rounded-full bg-brand-pink px-6 py-3.5 text-sm font-bold text-white shadow-warm transition hover:brightness-110 disabled:opacity-60">
+                  {submitting ? "Sending..." : "Submit Enquiry"}
                 </button>
               </form>
             )}
@@ -97,8 +128,14 @@ export default function Contact() {
         </div>
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-10">
-          <div className="rounded-3xl bg-white shadow-warm aspect-[16/6] flex items-center justify-center text-stone-400 font-semibold">
-            Map placeholder — embed your office location here
+          <div className="rounded-3xl bg-white shadow-warm aspect-[16/6] overflow-hidden">
+            <iframe
+              title="Office location map"
+              className="h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=19+Boilersmith+St,+Donnybrook,+VIC+3064&output=embed"
+            />
           </div>
         </div>
       </section>
