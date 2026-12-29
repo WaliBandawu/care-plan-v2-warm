@@ -47,9 +47,9 @@ export default function Footer() {
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">Get In Touch</h3>
             <ul className="space-y-3 text-sm text-cream-dark/80">
-              <li className="flex gap-2"><i className="fa-solid fa-location-dot mt-1 text-brand-orange" /><span>[Street Address], [Suburb], [State] [Postcode]</span></li>
-              <li className="flex gap-2"><i className="fa-solid fa-phone mt-1 text-brand-orange" /><span>[Phone Number]</span></li>
-              <li className="flex gap-2"><i className="fa-solid fa-envelope mt-1 text-brand-orange" /><span>[Email Address]</span></li>
+              <li className="flex gap-2"><i className="fa-solid fa-location-dot mt-1 text-brand-orange" /><span>19 Boilersmith St, Donnybrook, VIC 3064</span></li>
+              <li className="flex gap-2"><i className="fa-solid fa-phone mt-1 text-brand-orange" /><span>0470 343 753</span></li>
+              <li className="flex gap-2"><i className="fa-solid fa-envelope mt-1 text-brand-orange" /><span>info@careplansupport.com.au</span></li>
               <li className="flex gap-2"><i className="fa-solid fa-id-card mt-1 text-brand-orange" /><span>NDIS Registration No. [XXXXXXXXX]</span></li>
             </ul>
           </div>

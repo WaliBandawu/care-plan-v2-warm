@@ -25,15 +25,15 @@ export default function Contact() {
             <ul className="space-y-5">
               <li className="flex gap-4 items-start">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-blue/12 text-brand-blue text-lg"><i className="fa-solid fa-location-dot" /></span>
-                <div><p className="font-semibold text-stone-800">Address</p><p className="text-sm text-stone-600">[Street Address], [Suburb], [State] [Postcode]</p></div>
+                <div><p className="font-semibold text-stone-800">Address</p><p className="text-sm text-stone-600">19 Boilersmith St, Donnybrook, VIC 3064</p></div>
               </li>
               <li className="flex gap-4 items-start">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-orange/12 text-brand-orange text-lg"><i className="fa-solid fa-phone" /></span>
-                <div><p className="font-semibold text-stone-800">Phone</p><p className="text-sm text-stone-600">[Phone Number]</p></div>
+                <div><p className="font-semibold text-stone-800">Phone</p><p className="text-sm text-stone-600">0470 343 753</p></div>
               </li>
               <li className="flex gap-4 items-start">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-green/12 text-brand-green text-lg"><i className="fa-solid fa-envelope" /></span>
-                <div><p className="font-semibold text-stone-800">Email</p><p className="text-sm text-stone-600">[Email Address]</p></div>
+                <div><p className="font-semibold text-stone-800">Email</p><p className="text-sm text-stone-600">info@careplansupport.com.au</p></div>
               </li>
               <li className="flex gap-4 items-start">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-pink/12 text-brand-pink text-lg"><i className="fa-solid fa-clock" /></span>
