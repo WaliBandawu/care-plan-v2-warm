@@ -4,7 +4,7 @@
 export const services = [
   {
     slug: "sil",
-    icon: "fa-solid fa-house-chimney-heart",
+    icon: "fa-solid fa-house-chimney-user",
     name: "Supported Independent Living",
     short: "SIL",
     card: "24/7 in-home support for participants living in shared or individual accommodation.",

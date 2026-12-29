@@ -116,7 +116,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="flex justify-center order-2 md:order-1">
             <div className="flex h-60 w-60 items-center justify-center rounded-full bg-white/15 organic-media-alt">
-              <i className="fa-solid fa-hands-holding-heart text-white text-7xl" />
+              <i className="fa-solid fa-hand-holding-heart text-white text-7xl" />
             </div>
           </div>
           <div className="order-1 md:order-2">

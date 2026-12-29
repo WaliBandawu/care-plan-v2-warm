@@ -19,7 +19,7 @@ export default function SilAccommodation() {
     <div>
       <PageHero
         eyebrow="SIL Accommodation"
-        icon="fa-solid fa-house-chimney-heart"
+        icon="fa-solid fa-house-chimney-user"
         title="SIL Accommodation"
         subtitle="Browse our current Supported Independent Living properties and vacancies."
       />
