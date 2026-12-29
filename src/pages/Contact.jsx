@@ -1,7 +1,8 @@
 import { useState } from "react";
 import PageHero from "../components/PageHero";
 
-const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+// TODO: swap for the production key (info@careplansupport.com.au) before going live
+const WEB3FORMS_ACCESS_KEY = "5dbb959a-27cc-4b74-bf57-415a2c587a0e";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
