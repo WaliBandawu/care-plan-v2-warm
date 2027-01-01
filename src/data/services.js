@@ -1,5 +1,8 @@
 // Central service catalogue — used by the homepage preview, the Services hub,
 // the Navbar mega-menu, the Footer, and each ServiceDetail page.
+import communityParticipationImage from "../assets/service-community-participation.jpg";
+import groupActivitiesImage from "../assets/service-group-activities.jpg";
+import travelTransportImage from "../assets/service-travel-transport.jpg";
 
 export const services = [
   {
@@ -97,6 +100,8 @@ export const services = [
     card: "Group and individual activities that build confidence and connection.",
     tagline: "Building confidence and connection out in the community.",
     tone: "blue",
+    image: communityParticipationImage,
+    imageAlt: "A group of friends, including a wheelchair user, smiling together outdoors",
     who: "Participants who want to get out, socialise and build connections in their local community.",
     includes: [
       "Group outings and social events",
@@ -131,6 +136,8 @@ export const services = [
     card: "Safe, reliable transport to appointments, work and social activities.",
     tagline: "Safe, reliable transport to where you need to be.",
     tone: "green",
+    image: travelTransportImage,
+    imageAlt: "A wheelchair-accessible van with a lift, assisting a passenger aboard",
     who: "Participants who need assistance getting to appointments, work, study or social activities.",
     includes: [
       "Transport to appointments, work and study",
@@ -182,6 +189,8 @@ export const services = [
     card: "Structured group programs at our centre building social and life skills.",
     tagline: "Structured group programs building social and life skills.",
     tone: "blue",
+    image: groupActivitiesImage,
+    imageAlt: "A diverse group of adults smiling together during a painting workshop",
     who: "Participants who enjoy structured group settings and want to build social connections.",
     includes: [
       "Weekly group programs at our centre",

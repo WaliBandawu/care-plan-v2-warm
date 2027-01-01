@@ -18,6 +18,13 @@ export default function ServiceDetail() {
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-10">
+          {service.image && (
+            <img
+              src={service.image}
+              alt={service.imageAlt ?? ""}
+              className="w-full max-h-96 rounded-3xl object-cover shadow-warm"
+            />
+          )}
           <div>
             <h2 className="font-serif text-2xl font-bold text-brand-teal mb-3">Who this service is for</h2>
             <p className="text-stone-600 leading-relaxed">{service.who}</p>
