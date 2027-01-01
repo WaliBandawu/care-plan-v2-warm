@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
+import ourStoryImage from "../assets/our-story.jpg";
 
 const pillars = [
   { title: "Our Mission", icon: "fa-solid fa-bullseye", desc: "To empower people with disability to live independently, pursue their goals, and participate fully in their communities." },
@@ -32,18 +33,29 @@ export default function About() {
         subtitle="A registered NDIS provider committed to empathy, care and trust in everything we do."
       />
 
-      <section id="story" className="scroll-mt-24 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <span className="mb-3 inline-block rounded-full bg-brand-blue/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-blue">
-          Our Story
-        </span>
-        <h2 className="font-serif text-3xl font-bold text-stone-800 mb-6">Who We Are</h2>
-        <p className="text-stone-600 leading-relaxed text-lg">
-          Care Plan Support Services is a registered NDIS provider supporting participants
-          across the community with a wide range of disability supports. We believe everyone
-          deserves the opportunity to live with independence, dignity and connection — and our
-          team works closely with participants, families and support coordinators to make that
-          happen, one person-centred plan at a time.
-        </p>
+      <section id="story" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="text-center md:text-left">
+          <span className="mb-3 inline-block rounded-full bg-brand-blue/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-blue">
+            Our Story
+          </span>
+          <h2 className="font-serif text-3xl font-bold text-stone-800 mb-6">Who We Are</h2>
+          <p className="text-stone-600 leading-relaxed text-lg">
+            Care Plan Support Services is a registered NDIS provider supporting participants
+            across the community with a wide range of disability supports. We believe everyone
+            deserves the opportunity to live with independence, dignity and connection — and our
+            team works closely with participants, families and support coordinators to make that
+            happen, one person-centred plan at a time.
+          </p>
+        </div>
+        <div className="flex justify-center">
+          <div className="h-80 w-full max-w-sm overflow-hidden shadow-warm organic-media-photo">
+            <img
+              src={ourStoryImage}
+              alt="Two friends sharing a relaxed conversation outdoors, one using a wheelchair"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
       </section>
 
       <section className="bg-white border-y-2 border-cream-dark py-20">

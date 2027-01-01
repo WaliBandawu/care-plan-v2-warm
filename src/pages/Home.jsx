@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import ServiceCard from "../components/ServiceCard";
 import WaveDivider from "../components/WaveDivider";
 import { services } from "../data/services";
+import heroImage from "../assets/hero-community.jpg";
+import aboutPreviewImage from "../assets/about-preview.jpg";
 
 const trust = [
   { icon: "fa-solid fa-seedling", label: "NDIS Registered Provider" },
@@ -39,9 +41,10 @@ export default function Home() {
               Person-centred support, <span className="text-brand-orange">built around your life</span>
             </h1>
             <p className="mt-6 text-lg text-stone-600 leading-relaxed max-w-xl">
-              Care Plan Support Services helps NDIS participants live more independently through
-              supported accommodation, in-home care, and community-based programs tailored to
-              individual goals.
+              Care Plan Support Services provides personalised disability support that empowers
+              individuals to live independently, achieve their goals and participate meaningfully
+              in their communities. Our approach is built on dignity, respect, compassion and
+              support tailored to each person's individual needs.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
@@ -65,11 +68,12 @@ export default function Home() {
           </div>
 
           <div className="flex justify-center">
-            <div
-              className="relative flex h-80 w-80 items-center justify-center shadow-warm organic-media"
-              style={{ background: "linear-gradient(135deg, var(--color-brand-blue), var(--color-brand-teal))" }}
-            >
-              <i className="fa-solid fa-people-roof text-white text-8xl" />
+            <div className="relative flex h-80 w-full max-w-md sm:h-96 md:h-[26rem] items-center justify-center shadow-warm organic-media-photo overflow-hidden">
+              <img
+                src={heroImage}
+                alt="A group of participants laughing together outdoors"
+                className="h-full w-full object-cover object-[center_30%]"
+              />
               <div className="absolute -top-4 -right-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-brand-teal shadow-warm">
                 <span className="h-2 w-2 rounded-full bg-brand-green" /> Vacancies open now
               </div>
@@ -115,8 +119,12 @@ export default function Home() {
       <section className="relative bg-brand-teal">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="flex justify-center order-2 md:order-1">
-            <div className="flex h-60 w-60 items-center justify-center rounded-full bg-white/15 organic-media-alt">
-              <i className="fa-solid fa-hand-holding-heart text-white text-7xl" />
+            <div className="h-72 w-72 overflow-hidden rounded-full bg-white/15 organic-media-alt">
+              <img
+                src={aboutPreviewImage}
+                alt="A support worker assisting a participant at home with a coffee and laptop"
+                className="h-full w-full object-cover object-[center_20%]"
+              />
             </div>
           </div>
           <div className="order-1 md:order-2">

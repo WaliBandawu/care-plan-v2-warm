@@ -43,6 +43,10 @@ h1, h2, h3, h4 {
   border-radius: 55% 45% 40% 60% / 50% 55% 45% 50%;
 }
 
+.organic-media-photo {
+  border-radius: 48% 52% 55% 45% / 55% 50% 50% 45%;
+}
+
 .shadow-warm {
   box-shadow: 0 16px 40px rgba(74, 59, 50, 0.12);
 }
